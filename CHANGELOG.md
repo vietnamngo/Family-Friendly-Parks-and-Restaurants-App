@@ -2,6 +2,17 @@
 
 Every change pushed to this repository, newest first. This file is updated automatically.
 
+### 2026-12-17 17:24 UTC · `claude/changelog-automation` · claude
+
+**Remove stray Python cache file and ignore caches** ([`c94fc58`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/c94fc58375cae254702a9017361d2ea8e58b3d0e))
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01M4cU4s7zr6rFcipcsTkuCS
+
+Added: `.gitignore`
+
+Removed: `scripts/__pycache__/update_docs.cpython-313.pyc`
+
 ### 2026-12-17 17:23 UTC · `claude/changelog-automation` · claude
 
 **List changed files even when GitHub's push data leaves them out** ([`cf9b88a`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/cf9b88a5419959c0ae2a98b6c4c854e5a1c14b2c))
