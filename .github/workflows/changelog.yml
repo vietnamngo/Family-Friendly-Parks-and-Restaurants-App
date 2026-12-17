@@ -1,0 +1,43 @@
+name: Update changelog and README
+
+# Runs on every push to any branch. It logs each commit in CHANGELOG.md
+# and rebuilds the Tools list in README.md from the tools/ folder.
+on:
+  push:
+    branches: ["**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: changelog-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    # Skip the bot's own commits so the log doesn't record itself.
+    if: github.actor != 'github-actions[bot]' && !contains(github.event.head_commit.message, '[skip changelog]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Update CHANGELOG.md and README.md
+        run: python3 scripts/update_docs.py "$GITHUB_EVENT_PATH"
+
+      - name: Commit the updates
+        run: |
+          if git diff --quiet -- CHANGELOG.md README.md; then
+            echo "Nothing to update."; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add CHANGELOG.md README.md
+          git commit -m "docs: update changelog and tools list [skip changelog]"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

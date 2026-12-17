@@ -1,0 +1,65 @@
+# Changelog
+
+Every change pushed to this repository, newest first. This file is updated automatically.
+
+### 2026-12-17 17:37 UTC · `claude/changelog-automation` · claude
+
+**Add the Little Outings app** ([`03c4020`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/03c402035a4931e8c69b16150cb2d8428ba71a2e))
+
+index.html is the whole app: families save parks, beaches and
+kid-friendly restaurants with photos, filter by what's there (restrooms,
+shade, lifeguards, high chairs and more), keep favorites and get
+directions. The README now describes it and how to open it.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01M4cU4s7zr6rFcipcsTkuCS
+
+Added: `index.html`
+
+Changed: `README.md`
+
+### 2026-12-17 17:30 UTC · `claude/changelog-automation` · claude
+
+**Credit the app idea to its author and acknowledge AI use** ([`483c545`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/483c5450ea8f10c7b7e3ba3745b596a86fc8ac34))
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01M4cU4s7zr6rFcipcsTkuCS
+
+Changed: `README.md`
+
+### 2026-12-17 17:24 UTC · `claude/changelog-automation` · claude
+
+**Remove stray Python cache file and ignore caches** ([`c94fc58`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/c94fc58375cae254702a9017361d2ea8e58b3d0e))
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01M4cU4s7zr6rFcipcsTkuCS
+
+Added: `.gitignore`
+
+Removed: `scripts/__pycache__/update_docs.cpython-313.pyc`
+
+### 2026-12-17 17:23 UTC · `claude/changelog-automation` · claude
+
+**List changed files even when GitHub's push data leaves them out** ([`cf9b88a`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/cf9b88a5419959c0ae2a98b6c4c854e5a1c14b2c))
+
+When a push creates a branch, GitHub sends commits without their file
+lists. The script now reads them from git in that case.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01M4cU4s7zr6rFcipcsTkuCS
+
+Added: `scripts/__pycache__/update_docs.cpython-313.pyc`
+
+Changed: `scripts/update_docs.py`
+
+### 2026-12-17 17:22 UTC · `claude/changelog-automation` · claude
+
+**Add automatic changelog and README tools list** ([`d2e999b`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/d2e999bff1a5fc62c265fedffb215613b7ad5dca))
+
+A GitHub Action runs on every push to any branch. It logs each commit
+in CHANGELOG.md (date, branch, author, message, files) and rebuilds the
+Tools list in README.md from the tools/ folder, noting tools added or
+removed.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01M4cU4s7zr6rFcipcsTkuCS
