@@ -2,6 +2,15 @@
 
 Every change pushed to this repository, newest first. This file is updated automatically.
 
+### 2026-12-17 17:30 UTC · `claude/changelog-automation` · claude
+
+**Credit the app idea to its author and acknowledge AI use** ([`483c545`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/483c5450ea8f10c7b7e3ba3745b596a86fc8ac34))
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01M4cU4s7zr6rFcipcsTkuCS
+
+Changed: `README.md`
+
 ### 2026-12-17 17:24 UTC · `claude/changelog-automation` · claude
 
 **Remove stray Python cache file and ignore caches** ([`c94fc58`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/c94fc58375cae254702a9017361d2ea8e58b3d0e))
