@@ -2,6 +2,20 @@
 
 Every change pushed to this repository, newest first. This file is updated automatically.
 
+### 2026-12-17 17:23 UTC · `claude/changelog-automation` · claude
+
+**List changed files even when GitHub's push data leaves them out** ([`cf9b88a`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/cf9b88a5419959c0ae2a98b6c4c854e5a1c14b2c))
+
+When a push creates a branch, GitHub sends commits without their file
+lists. The script now reads them from git in that case.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01M4cU4s7zr6rFcipcsTkuCS
+
+Added: `scripts/__pycache__/update_docs.cpython-313.pyc`
+
+Changed: `scripts/update_docs.py`
+
 ### 2026-12-17 17:22 UTC · `claude/changelog-automation` · claude
 
 **Add automatic changelog and README tools list** ([`d2e999b`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/d2e999bff1a5fc62c265fedffb215613b7ad5dca))
