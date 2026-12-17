@@ -3,6 +3,14 @@
 An app that helps parents find and save parks and kid-friendly restaurants,
 with photos, filters such as restrooms, shade and high chairs, and directions.
 
+## Idea and AI use
+
+The idea for this app, and the choice of what it should do, are mine
+([vietnamngo](https://github.com/vietnamngo)). I built it with the help of AI:
+Claude, by Anthropic, helped write the code and documentation, including the
+automatic change log and Tools list. Changes made with Claude are marked in
+their commit messages.
+
 ## Tools
 
 <!-- TOOLS:START -->
