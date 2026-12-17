@@ -2,6 +2,12 @@
 
 Every change pushed to this repository, newest first. This file is updated automatically.
 
+### 2026-12-17 09:39 UTC-08:00 · `main` · vietnamngo
+
+**Merge pull request #1 from vietnamngo/claude/changelog-automation** ([`59d7fc2`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/59d7fc26686ce8e0f6214d3b1edc3bf38d92a459))
+
+Add the Little Outings app, automatic changelog and README tools list
+
 ### 2026-12-17 17:37 UTC · `claude/changelog-automation` · claude
 
 **Add the Little Outings app** ([`03c4020`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/03c402035a4931e8c69b16150cb2d8428ba71a2e))
