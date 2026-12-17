@@ -12,6 +12,7 @@ the first comment or text line of the file itself.
 import json
 import os
 import re
+import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -61,6 +62,20 @@ def update_readme():
     README.write_text(text, encoding="utf-8")
 
 
+def files_from_git(sha: str):
+    """File lists for a commit, for pushes where GitHub leaves them out."""
+    try:
+        out = subprocess.run(["git", "show", "--no-renames", "--name-status", "--format=", sha],
+                             cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return [], [], []
+    added, modified, removed = [], [], []
+    for line in out.splitlines():
+        status, _, path = line.partition("\t")
+        {"A": added, "D": removed}.get(status[:1], modified).append(path)
+    return added, modified, removed
+
+
 def tool_name(path: str):
     parts = path.split("/")
     return parts[1] if len(parts) > 1 and parts[0] == "tools" and parts[1] != "README.md" else None
@@ -87,6 +102,8 @@ def entries(event: dict, seen: str = "") -> str:
         if rest.strip():
             lines += ["", rest.strip()]
         added, modified, removed = c.get("added", []), c.get("modified", []), c.get("removed", [])
+        if not (added or modified or removed) and c.get("id"):
+            added, modified, removed = files_from_git(c["id"])
         new_tools = sorted({t for t in map(tool_name, added) if t})
         gone_tools = sorted({t for t in map(tool_name, removed) if t and not (TOOLS / t).exists()})
         if new_tools or gone_tools:
