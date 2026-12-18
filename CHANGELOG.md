@@ -2,6 +2,12 @@
 
 Every change pushed to this repository, newest first. This file is updated automatically.
 
+### 2026-12-18 08:39 PST · `main` · vietnamngo
+
+**Merge pull request #2 from vietnamngo/claude/anacortes-starter-places** ([`8652709`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/8652709ffaa144766c5027d51bf28a2ec006af0f))
+
+Start the app with seven Anacortes places; change log in Pacific time
+
 ### 2026-12-18 08:35 PST · `claude/anacortes-starter-places` · claude
 
 **Show change log times in Pacific time and log the first commit** ([`af2804f`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/af2804fe7c8aec16ff9d9a66a7658fa2035dad55))
