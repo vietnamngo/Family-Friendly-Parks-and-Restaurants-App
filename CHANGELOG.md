@@ -2,6 +2,21 @@
 
 Every change pushed to this repository, newest first. This file is updated automatically.
 
+### 2026-12-18 16:30 UTC · `claude/anacortes-starter-places` · claude
+
+**Start the app with seven Anacortes places** ([`bd4875d`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/bd4875d072719dcf5e8eba43eeebf8e88d29fbce))
+
+On a browser's first visit, the app now shows Washington Park, John
+Storvik Playground, Sunset Beach, West Beach, Rockfish Grill, Lucky
+Chopsticks and De Asian, with addresses, features and notes checked
+against public listings. Edits and deletions are kept in that browser
+as before. The README mentions them.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01M4cU4s7zr6rFcipcsTkuCS
+
+Changed: `README.md`, `index.html`
+
 ### 2026-12-17 09:39 UTC-08:00 · `main` · vietnamngo
 
 **Merge pull request #1 from vietnamngo/claude/changelog-automation** ([`59d7fc2`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/59d7fc26686ce8e0f6214d3b1edc3bf38d92a459))
