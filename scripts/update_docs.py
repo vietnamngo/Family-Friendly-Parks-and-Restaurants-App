@@ -16,12 +16,14 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS = ROOT / "tools"
 README = ROOT / "README.md"
 CHANGELOG = ROOT / "CHANGELOG.md"
 START, END = "<!-- TOOLS:START -->", "<!-- TOOLS:END -->"
+PACIFIC = ZoneInfo("America/Los_Angeles")
 LOG_HEAD = "# Changelog\n\nEvery change pushed to this repository, newest first. This file is updated automatically.\n"
 
 
@@ -92,7 +94,7 @@ def entries(event: dict, seen: str = "") -> str:
         title, _, rest = msg.partition("\n")
         when = c.get("timestamp") or datetime.now(timezone.utc).isoformat()
         try:
-            when = datetime.fromisoformat(when.replace("Z", "+00:00")).strftime("%Y-%m-%d %H:%M %Z").replace("UTC+00:00", "UTC")
+            when = pacific(datetime.fromisoformat(when.replace("Z", "+00:00")))
         except ValueError:
             pass
         sha = c.get("id", "")[:7]
@@ -117,10 +119,25 @@ def entries(event: dict, seen: str = "") -> str:
     return "\n".join(out)
 
 
+def pacific(dt: datetime) -> str:
+    """A time as shown in the log: Pacific time, labelled PST or PDT."""
+    return dt.astimezone(PACIFIC).strftime("%Y-%m-%d %H:%M %Z")
+
+
+def to_pacific(text: str) -> str:
+    """Rewrite any older headings written in UTC or with an offset into Pacific time."""
+    def fix(m):
+        tz = m.group(2)
+        off = timezone.utc if tz == "UTC" else datetime.strptime(tz[3:].replace(":", ""), "%z").tzinfo
+        return "### " + pacific(datetime.strptime(m.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=off))
+    return re.sub(r"^### (\d{4}-\d\d-\d\d \d\d:\d\d) (UTC(?:[+-]\d\d:\d\d)?)(?= )", fix, text, flags=re.M)
+
+
 def update_changelog(event: dict):
-    old = CHANGELOG.read_text(encoding="utf-8") if CHANGELOG.exists() else LOG_HEAD
+    old = to_pacific(CHANGELOG.read_text(encoding="utf-8")) if CHANGELOG.exists() else LOG_HEAD
     new = entries(event, old)
     if not new:
+        CHANGELOG.write_text(old, encoding="utf-8")
         return
     rest = old[len(LOG_HEAD):] if old.startswith(LOG_HEAD) else old
     CHANGELOG.write_text(LOG_HEAD + "\n" + new + ("\n" + rest.lstrip("\n") if rest.strip() else ""), encoding="utf-8")

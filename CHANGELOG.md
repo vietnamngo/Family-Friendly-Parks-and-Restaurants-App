@@ -2,13 +2,41 @@
 
 Every change pushed to this repository, newest first. This file is updated automatically.
 
-### 2026-12-17 09:39 UTC-08:00 · `main` · vietnamngo
+### 2026-12-18 08:35 PST · `claude/anacortes-starter-places` · claude
+
+**Show change log times in Pacific time and log the first commit** ([`af2804f`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/af2804fe7c8aec16ff9d9a66a7658fa2035dad55))
+
+Every entry now shows its time in Pacific time (PST or PDT), including
+older entries that were in UTC. The Initial commit, made before the
+automatic log existed, is added by hand at the bottom.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01M4cU4s7zr6rFcipcsTkuCS
+
+Changed: `CHANGELOG.md`, `scripts/update_docs.py`
+
+### 2026-12-18 08:30 PST · `claude/anacortes-starter-places` · claude
+
+**Start the app with seven Anacortes places** ([`bd4875d`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/bd4875d072719dcf5e8eba43eeebf8e88d29fbce))
+
+On a browser's first visit, the app now shows Washington Park, John
+Storvik Playground, Sunset Beach, West Beach, Rockfish Grill, Lucky
+Chopsticks and De Asian, with addresses, features and notes checked
+against public listings. Edits and deletions are kept in that browser
+as before. The README mentions them.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01M4cU4s7zr6rFcipcsTkuCS
+
+Changed: `README.md`, `index.html`
+
+### 2026-12-17 09:39 PST · `main` · vietnamngo
 
 **Merge pull request #1 from vietnamngo/claude/changelog-automation** ([`59d7fc2`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/59d7fc26686ce8e0f6214d3b1edc3bf38d92a459))
 
 Add the Little Outings app, automatic changelog and README tools list
 
-### 2026-12-17 17:37 UTC · `claude/changelog-automation` · claude
+### 2026-12-17 09:37 PST · `claude/changelog-automation` · claude
 
 **Add the Little Outings app** ([`03c4020`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/03c402035a4931e8c69b16150cb2d8428ba71a2e))
 
@@ -24,7 +52,7 @@ Added: `index.html`
 
 Changed: `README.md`
 
-### 2026-12-17 17:30 UTC · `claude/changelog-automation` · claude
+### 2026-12-17 09:30 PST · `claude/changelog-automation` · claude
 
 **Credit the app idea to its author and acknowledge AI use** ([`483c545`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/483c5450ea8f10c7b7e3ba3745b596a86fc8ac34))
 
@@ -33,7 +61,7 @@ Claude-Session: https://claude.ai/code/session_01M4cU4s7zr6rFcipcsTkuCS
 
 Changed: `README.md`
 
-### 2026-12-17 17:24 UTC · `claude/changelog-automation` · claude
+### 2026-12-17 09:24 PST · `claude/changelog-automation` · claude
 
 **Remove stray Python cache file and ignore caches** ([`c94fc58`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/c94fc58375cae254702a9017361d2ea8e58b3d0e))
 
@@ -44,7 +72,7 @@ Added: `.gitignore`
 
 Removed: `scripts/__pycache__/update_docs.cpython-313.pyc`
 
-### 2026-12-17 17:23 UTC · `claude/changelog-automation` · claude
+### 2026-12-17 09:23 PST · `claude/changelog-automation` · claude
 
 **List changed files even when GitHub's push data leaves them out** ([`cf9b88a`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/cf9b88a5419959c0ae2a98b6c4c854e5a1c14b2c))
 
@@ -58,7 +86,7 @@ Added: `scripts/__pycache__/update_docs.cpython-313.pyc`
 
 Changed: `scripts/update_docs.py`
 
-### 2026-12-17 17:22 UTC · `claude/changelog-automation` · claude
+### 2026-12-17 09:22 PST · `claude/changelog-automation` · claude
 
 **Add automatic changelog and README tools list** ([`d2e999b`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/d2e999bff1a5fc62c265fedffb215613b7ad5dca))
 
@@ -69,3 +97,11 @@ removed.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01M4cU4s7zr6rFcipcsTkuCS
+
+### 2026-12-17 09:18 PST · `main` · vietnamngo
+
+**Initial commit** ([`33f0e4f`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/33f0e4f4499eca4c27b5f05faa7fdd6100e5f440))
+
+Added: `README.md`
+
+_Added to the log by hand: this commit came before the automatic log existed._
