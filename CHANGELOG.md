@@ -2,6 +2,19 @@
 
 Every change pushed to this repository, newest first. This file is updated automatically.
 
+### 2026-12-18 08:35 PST · `claude/anacortes-starter-places` · claude
+
+**Show change log times in Pacific time and log the first commit** ([`af2804f`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/af2804fe7c8aec16ff9d9a66a7658fa2035dad55))
+
+Every entry now shows its time in Pacific time (PST or PDT), including
+older entries that were in UTC. The Initial commit, made before the
+automatic log existed, is added by hand at the bottom.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01M4cU4s7zr6rFcipcsTkuCS
+
+Changed: `CHANGELOG.md`, `scripts/update_docs.py`
+
 ### 2026-12-18 08:30 PST · `claude/anacortes-starter-places` · claude
 
 **Start the app with seven Anacortes places** ([`bd4875d`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/bd4875d072719dcf5e8eba43eeebf8e88d29fbce))
