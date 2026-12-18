@@ -24,6 +24,11 @@ kid-friendly restaurants they like, and to find the right one quickly.
 Download `index.html` and open it in a browser, or turn on GitHub Pages for this repository
 (Settings → Pages → deploy from the `main` branch) to get a link anyone can open.
 
+On a first visit it starts with seven places around Anacortes, WA: Washington Park,
+John Storvik Playground, Sunset Beach, West Beach, Rockfish Grill, Lucky Chopsticks and
+De Asian. Addresses and features were checked against public listings in December 2026;
+each place's notes say what to confirm before going. Edit or delete them like any other place.
+
 Opened this way, places and photos are saved in that browser only. The shared family list,
 where everyone sees the same places, works on the version hosted as a Claude page.
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Little Outings</title>
-<meta name="claude:search" content="A family outing planner for parents: save parks, playgrounds, beaches and kid-friendly restaurants with photos, then filter by what matters with little ones, like restrooms, shade, fences, lifeguards, high chairs and kids menus. Tap a place for notes, ratings and directions. Like a shared family guidebook or a kid-friendly places finder, drawn in sunny storybook colours.">
+<meta name="claude:search" content="A family outing planner for parents: save parks, playgrounds, beaches and kid-friendly restaurants with photos, starting with a few around Anacortes, Washington,, then filter by what matters with little ones, like restrooms, shade, fences, lifeguards, high chairs and kids menus. Tap a place for notes, ratings and directions. Like a shared family guidebook or a kid-friendly places finder, drawn in sunny storybook colours.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -300,10 +300,124 @@ function art(p){
 
 /* state */
 let places=[], favs=new Set(), view={tab:'all',q:'',need:new Set(),sort:'top'}, me=null, db=null, assets=null, editing=null, draftPhotos=[];
+/* Starter places for Anacortes, WA, checked against public listings in December 2026.
+   They show on a browser's first visit when the shared list isn't available; after that,
+   what the person adds, edits or deletes is kept in their browser. */
+const STARTER=[
+{
+"rate": 0,
+"age": "all",
+"price": 0,
+"photos": [],
+"by": "",
+"id": "ana-washington-park",
+"name": "Washington Park",
+"kind": "park",
+"addr": "6300 Sunset Ave, Anacortes, WA 98221",
+"note": "Big city park on the headland at the west end of Anacortes, with Sunset Beach, trails, a boat launch and a campground. The Doug Colglazier Playground has a covered picnic shelter and a basketball court. Restrooms in the day-use area and campground.",
+"ams": [
+"play",
+"wc",
+"pic"
+],
+"at": 1797600007000
+},
+{
+"rate": 0,
+"age": "all",
+"price": 0,
+"photos": [],
+"by": "",
+"id": "ana-sunset-beach",
+"name": "Sunset Beach",
+"kind": "beach",
+"addr": "Washington Park, 6300 Sunset Ave, Anacortes, WA 98221",
+"note": "Beach inside Washington Park, with covered picnic areas (one can be reserved). The park's playground is close by. No lifeguard. Sources disagree on restrooms right at the beach; the park has them.",
+"ams": [
+"pic"
+],
+"at": 1797600006000
+},
+{
+"rate": 0,
+"age": "all",
+"price": 0,
+"photos": [],
+"by": "",
+"id": "ana-west-beach",
+"name": "West Beach",
+"kind": "beach",
+"addr": "Deception Pass State Park, 41020 State Route 20, Oak Harbor, WA 98277",
+"note": "Main swimming beach at Deception Pass State Park, on the Whidbey side of the bridge. Saltwater is cold and there's no lifeguard; Cranberry Lake next door is warmer for little ones. Parking needs a Discover Pass. Storms damaged the parking lot and part of the ADA trail, so check conditions before going.",
+"ams": [],
+"at": 1797600005000
+},
+{
+"rate": 0,
+"age": "all",
+"price": 0,
+"photos": [],
+"by": "",
+"id": "ana-storvik",
+"name": "John Storvik Playground",
+"kind": "park",
+"addr": "1110 32nd St, Anacortes, WA 98221",
+"note": "8.7-acre city park, usually called Storvik Park. Visitors mention a seasonal splash pad.",
+"ams": [
+"play",
+"water"
+],
+"at": 1797600004000
+},
+{
+"rate": 0,
+"age": "all",
+"price": 2,
+"photos": [],
+"by": "",
+"id": "ana-rockfish",
+"name": "Rockfish Grill",
+"kind": "food",
+"addr": "320 Commercial Ave, Anacortes, WA 98221",
+"note": "Restaurant and brewery (Anacortes Brewery) in Old Town. Has a kids menu. The restaurant says kids eat free on Tuesdays with a paying adult; check it's still running. Phone (360) 588-1720.",
+"ams": [
+"kids"
+],
+"at": 1797600003000
+},
+{
+"rate": 0,
+"age": "all",
+"price": 0,
+"photos": [],
+"by": "",
+"id": "ana-lucky-chopsticks",
+"name": "Lucky Chopsticks",
+"kind": "food",
+"addr": "1407 Commercial Ave, Anacortes, WA 98221",
+"note": "Chinese restaurant. Listed hours are 11 am to 8 pm, closed Mondays; check before going. Phone (360) 588-8899.",
+"ams": [],
+"at": 1797600002000
+},
+{
+"rate": 0,
+"age": "all",
+"price": 0,
+"photos": [],
+"by": "",
+"id": "ana-de-asian",
+"name": "De Asian",
+"kind": "food",
+"addr": "1506 Commercial Ave, Anacortes, WA 98221",
+"note": "Sushi bar and Asian fusion. Moved a few blocks south in 2025; some listings still show the old 710 Commercial Ave address. Phone (360) 293-4004.",
+"ams": [],
+"at": 1797600001000
+}
+];
 const LS='little-outings-v1';
 const lsGet=()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return {}}};
 const lsSet=o=>{try{localStorage.setItem(LS,JSON.stringify({...lsGet(),...o}))}catch(e){}};
-{const s=lsGet();places=Array.isArray(s.places)?s.places:[];favs=new Set(s.favs||[]);if(s.view){view.tab=s.view.tab||'all';view.sort=s.view.sort||'top';view.need=new Set(s.view.need||[])}}
+{const s=lsGet();places=Array.isArray(s.places)?s.places:STARTER.map(p=>({...p,ams:[...p.ams],photos:[]}));favs=new Set(s.favs||[]);if(s.view){view.tab=s.view.tab||'all';view.sort=s.view.sort||'top';view.need=new Set(s.view.need||[])}}
 const saveView=()=>lsSet({view:{tab:view.tab,sort:view.sort,need:[...view.need]}});
 
 const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2200)};
