@@ -2,6 +2,12 @@
 
 Every change pushed to this repository, newest first. This file is updated automatically.
 
+### 2026-12-22 08:50 PST · `main` · vietnamngo
+
+**Merge pull request #3 from vietnamngo/claude/map-view** ([`ca24937`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/ca249376f862eca87598b74a66c12697815922df))
+
+Add a map view of Anacortes and Deception Pass
+
 ### 2026-12-22 08:32 PST · `claude/map-view` · claude
 
 **Add a map view of Anacortes and Deception Pass** ([`da5ed4b`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/da5ed4bf379dcfd2a5bd72ea7bfeaa79be2ccd39))
