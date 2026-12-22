@@ -2,6 +2,12 @@
 
 Every change pushed to this repository, newest first. This file is updated automatically.
 
+### 2026-12-22 09:26 PST · `main` · vietnamngo
+
+**Merge pull request #4 from vietnamngo/claude/visited-counter** ([`45d2f79`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/45d2f79246bf41b52da2570d0b83c1b768bc5625))
+
+Add a visited counter to each place
+
 ### 2026-12-22 09:24 PST · `claude/visited-counter` · claude
 
 **Add a visited counter to each place** ([`3411a2d`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/3411a2dc8951ba400a74af61e4f4ac6f6cf88671))
