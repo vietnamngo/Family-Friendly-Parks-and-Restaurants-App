@@ -2,6 +2,23 @@
 
 Every change pushed to this repository, newest first. This file is updated automatically.
 
+### 2026-12-22 08:32 PST · `claude/map-view` · claude
+
+**Add a map view of Anacortes and Deception Pass** ([`da5ed4b`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/da5ed4bf379dcfd2a5bd72ea7bfeaa79be2ccd39))
+
+A List/Map switch shows every place as a pin on a map drawn from
+OpenStreetMap data (via Overture Maps): coastline, parks and forest,
+lakes, roads and labels for bays and lakes. Drag and pinch or use the
+buttons to zoom; tap a pin for its card with Open and Directions.
+Adding or editing a place has a small map to drop its pin, a place's
+page has "Show on map", and places without a pin are listed under the
+map. The seven Anacortes starter places now have map coordinates.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01M4cU4s7zr6rFcipcsTkuCS
+
+Changed: `README.md`, `index.html`
+
 ### 2026-12-18 08:39 PST · `main` · vietnamngo
 
 **Merge pull request #2 from vietnamngo/claude/anacortes-starter-places** ([`8652709`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/8652709ffaa144766c5027d51bf28a2ec006af0f))
