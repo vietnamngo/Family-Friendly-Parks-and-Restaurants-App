@@ -13,9 +13,12 @@ kid-friendly restaurants they like, and to find the right one quickly.
 - **Tick what's there**, such as a playground, restrooms, shade, a fence, a splash pad, a lifeguard,
   calm water, showers, a kids menu, high chairs or a changing table.
 - **Filter and search**: Parks, Beaches, Restaurants and Favorites tabs, "must have" buttons,
-  search, and sorting by rating, newest or name.
+  search, and sorting by rating, newest, name or least recently visited.
 - **Map view**: switch from List to Map to see every place as a pin on a drawn map of Anacortes
   and Deception Pass. Drag and zoom, tap a pin for its card, and drop a pin when adding or editing a place.
+- **Visited counter**: a "We went today" button on each place, past visits added by date, a list of
+  every visit, and "Visited 3 times · last Dec 20" on each card. Sort by "Not visited lately" to find
+  places you haven't been to in a while.
 - **Favorites and directions**: a heart for favorites and a Directions button that opens Google Maps.
 - **Find new places**: one-tap Google Maps searches for playgrounds, splash pads, family beaches,
   kid-friendly restaurants and more near you.
