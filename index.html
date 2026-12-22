@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Little Outings</title>
-<meta name="claude:search" content="A family outing planner for parents: save parks, playgrounds, beaches and kid-friendly restaurants with photos, starting with a few around Anacortes, Washington,, then filter by what matters with little ones, like restrooms, shade, fences, lifeguards, high chairs and kids menus. Tap a place for notes, ratings and directions, or switch to a drawn map of Anacortes and Deception Pass with a pin for each place. Like a shared family guidebook or a kid-friendly places finder, drawn in sunny storybook colours.">
+<meta name="claude:search" content="A family outing planner for parents: save parks, playgrounds, beaches and kid-friendly restaurants with photos, starting with a few around Anacortes, Washington,, then filter by what matters with little ones, like restrooms, shade, fences, lifeguards, high chairs and kids menus. Tap a place for notes, ratings and directions, keep a count of the days you visited each one, or switch to a drawn map of Anacortes and Deception Pass with a pin for each place. Like a shared family guidebook or a kid-friendly places finder, drawn in sunny storybook colours.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -85,6 +85,15 @@ main .wrap{padding-block:24px 40px}
 @media(max-width:760px){.more .wrap{grid-template-columns:1fr}}
 @media(max-width:420px){.links{grid-template-columns:1fr}}
 [hidden]{display:none!important}
+.visit{color:var(--leafD);font-weight:700}.visit.none{color:var(--mute);font-weight:600}
+.visits{background:var(--chip);border-radius:16px;padding:12px 14px;display:grid;gap:10px}
+.visits h3{font-size:19px}
+.visits ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.visits li{display:inline-flex;align-items:center;gap:2px;background:var(--card);border-radius:999px;padding:2px 4px 2px 12px;font-weight:700;font-size:14px}
+.visits li button{width:32px;height:32px;border:0;background:none;border-radius:50%;font-size:18px;font-weight:800;color:var(--mute)}
+.past{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;flex-wrap:wrap}
+.past input{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:6px 10px;font-size:16px}
+.btn.done{background:var(--leaf);color:#fff}
 /* map view */
 .seg{display:inline-flex;border:2px solid var(--line);border-radius:999px;background:var(--card);padding:2px}
 .seg button{min-height:40px;border:0;border-radius:999px;background:none;padding:6px 14px;font-weight:800;display:inline-flex;gap:6px;align-items:center}
@@ -214,6 +223,7 @@ legend{font-weight:800;padding:0 6px}
         <option value="top">Best rated</option>
         <option value="new">Newest</option>
         <option value="az">A to Z</option>
+        <option value="visit">Not visited lately</option>
       </select>
     </div>
     <div class="chips" id="chips" aria-label="Must have"></div>
@@ -399,6 +409,24 @@ function makeMap(svg,box,o={}){
   return{setPins,select,zoom,fit,center,draw,get sel(){return sel}};
 }
 
+/* visits: a list of local dates (YYYY-MM-DD) on each place, shared with the family list */
+const pad2=n=>String(n).padStart(2,'0');
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())};
+const isDay=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
+const visitsOf=p=>[...new Set((Array.isArray(p?.visits)?p.visits:[]).filter(isDay))].sort();
+const lastVisit=p=>visitsOf(p).at(-1)||'';
+function fmtDay(v,long){
+  const [y,m,d]=v.split('-').map(Number),dt=new Date(y,m-1,d),t=todayStr();
+  const diff=Math.round((new Date(...t.split('-').map((x,i)=>i===1?x-1:+x))-dt)/864e5);
+  if(!long&&diff===0)return 'today';if(!long&&diff===1)return 'yesterday';
+  return dt.toLocaleDateString(undefined,{month:'short',day:'numeric',...(y!==new Date().getFullYear()||long?{year:'numeric'}:{})});
+}
+function visitLine(p){
+  const v=visitsOf(p);
+  return v.length?`<span class="visit">Visited ${v.length} ${v.length===1?'time':'times'} · last ${fmtDay(v.at(-1))}</span>`:'<span class="visit none">Not visited yet</span>';
+}
+function setVisits(p,list){const q={...p,visits:[...new Set(list.filter(isDay))].sort()};savePlace(q);return q}
+
 /* state */
 let places=[], favs=new Set(), view={tab:'all',q:'',need:new Set(),sort:'top',mode:'list'}, draftPin=null, mapFitted=false, me=null, db=null, assets=null, editing=null, draftPhotos=[];
 /* Starter places for Anacortes, WA, checked against public listings in December 2026.
@@ -553,7 +581,7 @@ function filtered(){
   let r=places.filter(p=>(view.tab==='all'||(view.tab==='fav'?favs.has(p.id):kindOf(p)===view.tab))
     &&[...view.need].every(k=>(p.ams||[]).includes(k))
     &&(!q||[p.name,p.addr,p.note].join(' ').toLowerCase().includes(q)));
-  const s={top:(a,b)=>(b.rate||0)-(a.rate||0)||(b.at||0)-(a.at||0),new:(a,b)=>(b.at||0)-(a.at||0),az:(a,b)=>String(a.name).localeCompare(String(b.name))}[view.sort];
+  const s={top:(a,b)=>(b.rate||0)-(a.rate||0)||(b.at||0)-(a.at||0),new:(a,b)=>(b.at||0)-(a.at||0),az:(a,b)=>String(a.name).localeCompare(String(b.name)),visit:(a,b)=>lastVisit(a).localeCompare(lastVisit(b))||String(a.name).localeCompare(String(b.name))}[view.sort];
   return r.sort(s);
 }
 const stars=n=>n?'<span class="stars" aria-label="'+n+' of 5 stars">'+'★'.repeat(n)+'<span style="opacity:.3">'+'★'.repeat(5-n)+'</span></span>':'<span>Not rated</span>';
@@ -570,6 +598,7 @@ function card(p){
       <h3>${esc(p.name)}</h3>
       <div class="meta">${stars(p.rate)}${p.kind==='food'&&p.price?'<span>'+'$'.repeat(p.price)+'</span>':''}<span>${AGE[p.age]||'All ages'}</span></div>
       ${p.addr?`<div class="meta">${esc(p.addr)}</div>`:''}
+      <div class="meta">${visitLine(p)}</div>
       <div class="ams">${ams}${more}</div>
     </button>
   </article>`;
@@ -579,7 +608,7 @@ function mapCard(id){
   const p=places.find(x=>x.id===id),c=$('mapcard');
   if(!p){c.hidden=true;return}
   const src=photoSrc((p.photos||[])[0]);
-  c.innerHTML=`<div class="th">${src?`<img src="${esc(src)}" alt="">`:art(p)}</div><div style="display:grid;gap:4px"><h3>${esc(p.name)}</h3><div class="meta">${KINDS[kindOf(p)].t}${p.rate?' · '+stars(p.rate):''}</div><div class="row"><button class="btn sec" type="button" data-open="${esc(p.id)}">Open</button><a class="btn pri" href="${esc(maps((p.name||'')+' '+(p.addr||'')))}" target="_blank" rel="noopener">Directions</a></div></div>`;
+  c.innerHTML=`<div class="th">${src?`<img src="${esc(src)}" alt="">`:art(p)}</div><div style="display:grid;gap:4px"><h3>${esc(p.name)}</h3><div class="meta">${KINDS[kindOf(p)].t}${p.rate?' · '+stars(p.rate):''}</div><div class="meta">${visitLine(p)}</div><div class="row"><button class="btn sec" type="button" data-open="${esc(p.id)}">Open</button><a class="btn pri" href="${esc(maps((p.name||'')+' '+(p.addr||'')))}" target="_blank" rel="noopener">Directions</a></div></div>`;
   c.hidden=false;
 }
 function renderMap(r){
@@ -619,6 +648,12 @@ function open(id){
       <div class="meta">${stars(p.rate)}${p.kind==='food'&&p.price?'<span>'+'$'.repeat(p.price)+'</span>':''}<span>${AGE[p.age]||'All ages'}</span>${p.addr?'<span>'+esc(p.addr)+'</span>':''}</div>
       ${ams?`<div class="ams">${ams}</div>`:''}
       ${p.note?`<div class="note">${esc(p.note)}</div>`:''}
+      ${(()=>{const v=visitsOf(p),t=todayStr(),went=v.includes(t);return `<section class="visits" aria-label="Visits">
+        <h3>${v.length?`Visited ${v.length} ${v.length===1?'time':'times'}`:'Not visited yet'}</h3>
+        <div class="row"><button class="btn ${went?'done':'pri'}" type="button" data-went="${esc(p.id)}" aria-pressed="${went}">${went?'✓ We went today · undo':'We went today'}</button>
+        <label class="past">Add a past visit <input type="date" id="pastvisit" max="${t}" data-id="${esc(p.id)}"></label></div>
+        ${v.length?`<ul>${v.slice().reverse().map(d=>`<li>${esc(fmtDay(d,true))}<button type="button" data-unvisit="${esc(d)}" data-id="${esc(p.id)}" aria-label="Remove the visit on ${esc(fmtDay(d,true))}">×</button></li>`).join('')}</ul>`:''}
+      </section>`})()}
       <div class="row">
         <a class="btn pri" href="${esc(maps((p.name||'')+' '+(p.addr||'')))}" target="_blank" rel="noopener">${ico('pin','style="width:20px;height:20px"')}Directions</a>
         <button class="btn sec" type="button" data-fav="${esc(p.id)}">${favs.has(p.id)?'Saved to favorites':'Add to favorites'}</button>
@@ -701,6 +736,8 @@ document.addEventListener('click',e=>{
   else if(d.need){view.need.has(d.need)?view.need.delete(d.need):view.need.add(d.need);saveView();render();}
   else if(d.fav){e.stopPropagation();favs.has(d.fav)?favs.delete(d.fav):favs.add(d.fav);saveFavs();render();if($('view').open)open(d.fav);}
   else if(d.open){open(d.open);}
+  else if(d.went){const p=places.find(x=>x.id===d.went);if(p){const t=todayStr(),v=visitsOf(p);setVisits(p,v.includes(t)?v.filter(x=>x!==t):[...v,t]);open(p.id);toast(v.includes(t)?'Removed today\'s visit':'Visit saved for today')}}
+  else if(d.unvisit){const p=places.find(x=>x.id===d.id);if(p){setVisits(p,visitsOf(p).filter(x=>x!==d.unvisit));open(p.id);toast('Visit removed')}}
   else if(d.edit){edit(d.edit);}
   else if(d.showmap){const p=places.find(x=>x.id===d.showmap);$('view').close();view.mode='map';saveView();render();if(p&&bigMap){bigMap.center(p.lat,p.lng,220);bigMap.select(p.id);mapCard(p.id)}$('mapbox').scrollIntoView({block:'center'});}
   else if(d.z){if(!bigMap)return;d.z==='fit'?bigMap.fit():bigMap.zoom(+d.z);}
@@ -719,6 +756,10 @@ $('f-photo').onchange=e=>{addPhotos([...e.target.files]);e.target.value=''};
 $('edit').addEventListener('dragover',e=>e.preventDefault());
 $('edit').addEventListener('drop',e=>{e.preventDefault();addPhotos([...e.dataTransfer.files])});
 $('fcancel').onclick=()=>$('edit').close();
+$('view').addEventListener('change',e=>{if(e.target.id!=='pastvisit')return;const v=e.target.value,p=places.find(x=>x.id===e.target.dataset.id);
+  if(!p||!isDay(v))return;if(v>todayStr()){toast('Pick today or an earlier day');return}
+  if(visitsOf(p).includes(v)){toast('That visit is already saved');return}
+  setVisits(p,[...visitsOf(p),v]);open(p.id);toast('Visit saved for '+fmtDay(v,true))});
 $('pinclear').onclick=()=>{draftPin=null;drawPin()};
 $('asList').onclick=()=>{view.mode='list';saveView();render()};
 $('asMap').onclick=()=>{view.mode='map';saveView();render()};
@@ -730,6 +771,7 @@ $('form').onsubmit=e=>{
     rate:+$('f-rate').value,age:$('f-age').value,price:$('f-kind').value==='food'?+$('f-price').value:0,note:$('f-note').value.trim(),
     ams:[...$('f-ams').querySelectorAll('input:checked')].map(x=>x.value),photos:draftPhotos,at:old?.at||Date.now(),by:old?.by||me||''};
   if(draftPin){p.lat=draftPin.lat;p.lng=draftPin.lng}
+  if(old&&Array.isArray(old.visits))p.visits=visitsOf(old);
   if(!p.name)return;
   savePlace(p);$('edit').close();toast(old?'Saved changes':'Added '+p.name);$('form').reset();
 };
@@ -738,7 +780,7 @@ document.addEventListener('keydown',e=>{if($('view').open&&(e.key==='ArrowLeft'|
 $('links').innerHTML=[['Playgrounds','playgrounds near me'],['Splash pads','splash pads near me'],['Family beaches','family friendly beaches near me'],['Beaches with lifeguards','beaches with lifeguards near me'],['Parks with restrooms','parks with restrooms near me'],['Kid-friendly restaurants','kid friendly restaurants near me'],['Restaurants with play areas','restaurants with play area near me'],['Indoor play','indoor playground near me']]
   .map(([t,q])=>`<a href="${maps(q)}" target="_blank" rel="noopener">${ico('search')}${t}</a>`).join('');
 
-addEventListener('claude:export',e=>e.detail.setRows('#list',filtered().map(p=>({Name:p.name,Type:KINDS[kindOf(p)].t,'Area or address':p.addr||'',Rating:p.rate?p.rate+' of 5':'Not rated',Ages:AGE[p.age]||'',Price:p.price?'$'.repeat(p.price):'','What\'s there':(p.ams||[]).map(k=>AMS.find(a=>a.k===k)?.t).filter(Boolean).join(', '),Notes:p.note||'',Favorite:favs.has(p.id)?'Yes':'','Map pin':hasPin(p)?p.lat+', '+p.lng:'',Directions:maps(p.name+' '+(p.addr||''))}))));
+addEventListener('claude:export',e=>e.detail.setRows('#list',filtered().map(p=>({Name:p.name,Type:KINDS[kindOf(p)].t,'Area or address':p.addr||'',Rating:p.rate?p.rate+' of 5':'Not rated',Ages:AGE[p.age]||'',Price:p.price?'$'.repeat(p.price):'','What\'s there':(p.ams||[]).map(k=>AMS.find(a=>a.k===k)?.t).filter(Boolean).join(', '),Notes:p.note||'',Favorite:favs.has(p.id)?'Yes':'','Map pin':hasPin(p)?p.lat+', '+p.lng:'',Visits:visitsOf(p).join(', '),Directions:maps(p.name+' '+(p.addr||''))}))));
 
 render();
 
