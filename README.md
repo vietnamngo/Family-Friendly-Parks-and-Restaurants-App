@@ -14,6 +14,8 @@ kid-friendly restaurants they like, and to find the right one quickly.
   calm water, showers, a kids menu, high chairs or a changing table.
 - **Filter and search**: Parks, Beaches, Restaurants and Favorites tabs, "must have" buttons,
   search, and sorting by rating, newest or name.
+- **Map view**: switch from List to Map to see every place as a pin on a drawn map of Anacortes
+  and Deception Pass. Drag and zoom, tap a pin for its card, and drop a pin when adding or editing a place.
 - **Favorites and directions**: a heart for favorites and a Directions button that opens Google Maps.
 - **Find new places**: one-tap Google Maps searches for playgrounds, splash pads, family beaches,
   kid-friendly restaurants and more near you.
@@ -31,6 +33,13 @@ each place's notes say what to confirm before going. Edit or delete them like an
 
 Opened this way, places and photos are saved in that browser only. The shared family list,
 where everyone sees the same places, works on the version hosted as a Claude page.
+
+### Map data
+
+The map is drawn from [OpenStreetMap](https://www.openstreetmap.org/copyright) data, taken from
+[Overture Maps](https://overturemaps.org/) (release 2026-12-16), and covers Anacortes, Fidalgo Island
+and Deception Pass. Map data © OpenStreetMap contributors, available under the Open Database License.
+It is built into `index.html`, so the map works with no connection to a map service.
 
 ## Idea and AI use
 
