@@ -2,6 +2,21 @@
 
 Every change pushed to this repository, newest first. This file is updated automatically.
 
+### 2026-12-30 15:44 PST · `claude/more-anacortes-spots` · claude
+
+**Add nine more Anacortes places** ([`b3bcc77`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/b3bcc77798c5ffaf4bbdd9a3d48b9c7ec83734f2))
+
+New starter places: Shugarts Playground, Seafarers' Memorial Park,
+Kiwanis Waterfront Park, Bowman Bay, Rosario Beach, Cranberry Lake swim
+beach, Dad's Diner, Calico Cupboard and Anthony's at Cap Sante Marina.
+Browsers with a saved list get each new starter once; edits and
+deletions are kept.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01M4cU4wJG6beDxvV3tHHET3
+
+Changed: `README.md`, `index.html`
+
 ### 2026-12-22 09:26 PST · `main` · vietnamngo
 
 **Merge pull request #4 from vietnamngo/claude/visited-counter** ([`45d2f79`](https://github.com/vietnamngo/Family-Friendly-Parks-and-Restaurants-App/commit/45d2f79246bf41b52da2570d0b83c1b768bc5625))
