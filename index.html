@@ -431,7 +431,8 @@ function setVisits(p,list){const q={...p,visits:[...new Set(list.filter(isDay))]
 let places=[], favs=new Set(), view={tab:'all',q:'',need:new Set(),sort:'top',mode:'list'}, draftPin=null, mapFitted=false, me=null, db=null, assets=null, editing=null, draftPhotos=[];
 /* Starter places for Anacortes, WA, checked against public listings in December 2026.
    They show on a browser's first visit when the shared list isn't available; after that,
-   what the person adds, edits or deletes is kept in their browser. */
+   what the person adds, edits or deletes is kept in their browser. Starters added here later
+   are added once to lists that are already saved. */
 const STARTER=[
 {
 "rate": 0,
@@ -555,12 +556,185 @@ const STARTER=[
 "note": "Sushi bar and Asian fusion. Moved a few blocks south in 2025; some listings still show the old 710 Commercial Ave address. Phone (360) 293-4004.",
 "ams": [],
 "at": 1797600001000
+},
+{
+"rate": 0,
+"age": "all",
+"price": 0,
+"photos": [],
+"by": "",
+"id": "ana-shugarts",
+"lat": 48.51473,
+"lng": -122.61653,
+"name": "Shugarts Playground",
+"kind": "park",
+"addr": "10th St & N Ave, Anacortes, WA 98221",
+"note": "Half-acre city playground with picnic tables, right next to the public library (1220 10th St), so a story stop is easy. The map pin marks the library.",
+"ams": [
+"play",
+"pic"
+],
+"at": 1798675200000
+},
+{
+"rate": 0,
+"age": "all",
+"price": 0,
+"photos": [],
+"by": "",
+"id": "ana-seafarers",
+"lat": 48.51042,
+"lng": -122.60652,
+"name": "Seafarers' Memorial Park",
+"kind": "park",
+"addr": "601 Seafarers Way, Anacortes, WA 98221",
+"note": "Waterfront park by Cap Sante Marina with grass to run on, picnic tables, boats to watch and a small rocky beach; water shoes help. Public restrooms, though one visitor found them locked. We couldn't confirm a playground here.",
+"ams": [
+"wc",
+"pic"
+],
+"at": 1798675199000
+},
+{
+"rate": 0,
+"age": "all",
+"price": 0,
+"photos": [],
+"by": "",
+"id": "ana-kiwanis-waterfront",
+"lat": 48.51794,
+"lng": -122.62439,
+"name": "Kiwanis Waterfront Park",
+"kind": "park",
+"addr": "1708 6th St, Anacortes, WA 98221",
+"note": "Two-acre city park on the Guemes Channel shore with beach access, paths, benches, an overlook and picnic tables, near the Guemes Island ferry. Visitors mention a playground, but the city's page doesn't list one, so check on your first visit.",
+"ams": [
+"pic"
+],
+"at": 1798675198000
+},
+{
+"rate": 0,
+"age": "all",
+"price": 0,
+"photos": [],
+"by": "",
+"id": "ana-bowman-bay",
+"lat": 48.41678,
+"lng": -122.65047,
+"name": "Bowman Bay",
+"kind": "beach",
+"addr": "Deception Pass State Park, Bowman Bay Rd, Anacortes, WA 98221",
+"note": "Sheltered bay on the Fidalgo side of Deception Pass State Park, with a big grassy field, picnic shelters and a beach. The playground was closed around 2020 because its structure was failing, and we couldn't confirm it's back. The pier is closed. The upper parking lot and its restroom close October to March. Parking needs a Discover Pass.",
+"ams": [
+"wc",
+"pic"
+],
+"at": 1798675197000
+},
+{
+"rate": 0,
+"age": "all",
+"price": 0,
+"photos": [],
+"by": "",
+"id": "ana-rosario-beach",
+"lat": 48.41705,
+"lng": -122.66277,
+"name": "Rosario Beach",
+"kind": "beach",
+"addr": "Deception Pass State Park, Rosario Beach Rd, Anacortes, WA 98221",
+"note": "Best known for its tide pools: check a tide table and go at low tide. Short trails and the Maiden of Deception Pass story pole. Rosario Head has steep edges, so hold little hands. Parking needs a Discover Pass.",
+"ams": [
+"wc"
+],
+"at": 1798675196000
+},
+{
+"rate": 0,
+"age": "all",
+"price": 0,
+"photos": [],
+"by": "",
+"id": "ana-cranberry-lake",
+"lat": 48.39811,
+"lng": -122.66405,
+"name": "Cranberry Lake swim beach",
+"kind": "beach",
+"addr": "Deception Pass State Park, 41020 State Route 20, Oak Harbor, WA 98277",
+"note": "Freshwater lake beside West Beach with a sandy, gradual entry and a roped-off swimming area. Listings say there's no lifeguard. Kayak rentals in summer. Parking needs a Discover Pass. Check the park's page for water quality before swimming.",
+"ams": [
+"wc"
+],
+"at": 1798675195000
+},
+{
+"rate": 0,
+"age": "all",
+"price": 2,
+"photos": [],
+"by": "",
+"id": "ana-dads-diner",
+"lat": 48.51481,
+"lng": -122.61277,
+"name": "Dad's Diner",
+"kind": "food",
+"addr": "906 Commercial Ave, Anacortes, WA 98221",
+"note": "Breakfast and diner food downtown. Listings show a kids menu and high chairs. Listed hours are 7 am to 8 pm, closing at 4 pm Sundays, but sources differ, so call first. Phone (360) 899-5269.",
+"ams": [
+"kids",
+"chair"
+],
+"at": 1798675194000
+},
+{
+"rate": 0,
+"age": "all",
+"price": 0,
+"photos": [],
+"by": "",
+"id": "ana-calico-cupboard",
+"lat": 48.51486,
+"lng": -122.61243,
+"name": "Calico Cupboard Cafe & Bakery",
+"kind": "food",
+"addr": "901 Commercial Ave, Anacortes, WA 98221",
+"note": "Breakfast, lunch and bakery, with kids meals such as cinnamon French toast. Open daily 7 am to 2 pm. Phone (360) 293-7315.",
+"ams": [
+"kids"
+],
+"at": 1798675193000
+},
+{
+"rate": 0,
+"age": "all",
+"price": 0,
+"photos": [],
+"by": "",
+"id": "ana-anthonys",
+"lat": 48.51258,
+"lng": -122.60953,
+"name": "Anthony's at Cap Sante Marina",
+"kind": "food",
+"addr": "1207 Q Ave, Anacortes, WA 98221",
+"note": "Seafood overlooking the marina. The kids menu runs about $6 to $15 and listings show high chairs. The casual outdoor Cabana next door opens in spring and summer. Phone (360) 588-0333.",
+"ams": [
+"kids",
+"chair"
+],
+"at": 1798675192000
 }
 ];
+/* The first seven starters, which browsers that saved a list before "seeded" existed already had. */
+const FIRST_STARTERS=["ana-washington-park","ana-sunset-beach","ana-west-beach","ana-storvik","ana-rockfish","ana-lucky-chopsticks","ana-de-asian"];
 const LS='little-outings-v1';
 const lsGet=()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return {}}};
 const lsSet=o=>{try{localStorage.setItem(LS,JSON.stringify({...lsGet(),...o}))}catch(e){}};
-{const s=lsGet();places=Array.isArray(s.places)?s.places:STARTER.map(p=>({...p,ams:[...p.ams],photos:[]}));favs=new Set(s.favs||[]);if(s.view){view.tab=s.view.tab||'all';view.sort=s.view.sort||'top';view.mode=s.view.mode==='map'?'map':'list';view.need=new Set(s.view.need||[])}}
+{const s=lsGet(),fresh=p=>({...p,ams:[...p.ams],photos:[]});
+/* a saved list gets each new starter place once; one the person deleted stays deleted */
+if(Array.isArray(s.places)){const had=new Set([...(s.seeded||FIRST_STARTERS),...s.places.map(p=>p.id)]);places=[...s.places,...STARTER.filter(p=>!had.has(p.id)).map(fresh)];lsSet({places,seeded:STARTER.map(p=>p.id)})}
+else{places=STARTER.map(fresh);lsSet({seeded:STARTER.map(p=>p.id)})}
+favs=new Set(s.favs||[]);if(s.view){view.tab=s.view.tab||'all';view.sort=s.view.sort||'top';view.mode=s.view.mode==='map'?'map':'list';view.need=new Set(s.view.need||[])}}
 const saveView=()=>lsSet({view:{tab:view.tab,sort:view.sort,need:[...view.need],mode:view.mode}});
 
 const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2200)};

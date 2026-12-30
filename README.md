@@ -29,9 +29,16 @@ kid-friendly restaurants they like, and to find the right one quickly.
 Download `index.html` and open it in a browser, or turn on GitHub Pages for this repository
 (Settings → Pages → deploy from the `main` branch) to get a link anyone can open.
 
-On a first visit it starts with seven places around Anacortes, WA: Washington Park,
-John Storvik Playground, Sunset Beach, West Beach, Rockfish Grill, Lucky Chopsticks and
-De Asian. Addresses and features were checked against public listings in December 2026;
+On a first visit it starts with 16 places around Anacortes, WA:
+
+- **Parks:** Washington Park, John Storvik Playground, Shugarts Playground, Seafarers' Memorial Park
+  and Kiwanis Waterfront Park
+- **Beaches:** Sunset Beach, West Beach, Bowman Bay, Rosario Beach and Cranberry Lake
+- **Restaurants:** Rockfish Grill, Lucky Chopsticks, De Asian, Dad's Diner, Calico Cupboard and
+  Anthony's at Cap Sante Marina
+
+If you already have a saved list, places added to this set later show up in it once, and your own
+edits and deletions are kept. Addresses and features were checked against public listings in December 2026;
 each place's notes say what to confirm before going. Edit or delete them like any other place.
 
 Opened this way, places and photos are saved in that browser only. The shared family list,
